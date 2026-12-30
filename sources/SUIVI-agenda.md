@@ -1,5 +1,9 @@
 # Agenda FF7 : suivi
 
+## v1.0 (30/12/2026)
+- Application plein écran : un seul thème, choisi dans le menu et partagé avec le bloc-notes
+- Bouton retour Android, bouton « Installer », passage d'une application à l'autre depuis le menu (copie précédente : v0.9.html)
+
 ## v0.9 (30/12/2026)
 - PWA installable, mise sur GitHub avec le bloc-notes (champ de lien : noteId)
 

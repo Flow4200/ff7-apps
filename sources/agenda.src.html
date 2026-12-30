@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><title>Agenda FF7</title>
-<meta name="claude:search" content="Un agenda avec trois thèmes affichés côte à côte : menu de jeu de rôle rétro, Google sombre et Google clair. On choisit un jour, on ajoute des rendez-vous d'un ou plusieurs jours avec heure de début et de fin, et des billes de couleur les signalent dans le calendrier.">
+<meta name="claude:search" content="Un agenda plein écran avec trois thèmes au choix dans le menu : jeu de rôle rétro, sombre et clair. On choisit un jour, on ajoute des rendez-vous d'un ou plusieurs jours avec heure de début et de fin, et des billes de couleur les signalent dans le calendrier.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:light dark;--page:light-dark(#e8eaed,#17181b);--pink:light-dark(#202124,#e8eaed)}
@@ -71,7 +71,15 @@ input{width:100%;min-height:44px;background:var(--card);border:1px solid var(--l
 .note{display:block;width:100%;text-align:left;padding:2px 4px 6px 36px;color:var(--dim);font-size:.85em;text-decoration:underline;overflow-wrap:anywhere}
 .veil .list button{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line)}
 .veil .foot{display:flex;justify-content:space-around;margin-top:8px}
-footer{font-size:13px;text-align:center;margin-top:8px}
+footer{font-size:12px;text-align:center;padding:4px 16px 12px;opacity:.7}
+/* application : un seul thème, tout l'écran */
+html[data-ph=ff7] body{background:#000}html[data-ph=sombre] body{background:#111214}html[data-ph=clair] body{background:#f8f9fa}
+html[data-ph=sombre],html[data-ph=ff7]{color-scheme:dark}html[data-ph=clair]{color-scheme:light}
+body{padding:0}h1,body>p,figcaption,nav#tabs{display:none}
+#phones{display:block;overflow:visible;padding:0}figure{max-width:720px;margin:0 auto}
+.phone{border:0;border-radius:0}
+.phone{min-height:100vh;min-height:100dvh;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}.menu a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}
+
 </style></head><body>
 <h1>Agenda FF7</h1>
 <nav id="tabs"></nav>
@@ -112,6 +120,13 @@ const readNotes=()=>{try{return JSON.parse(localStorage.getItem("blocnotes")).fi
 const plain=h=>{const d=new DOMParser().parseFromString(String(h).replace(/<\/(li|div)>|<br>/g,"$& · "),"text/html");return d.body.textContent.replace(/( · )+$/,"").slice(0,90)};
 function noteLink(e){const n=readNotes().find(x=>x.id===e.noteId),name=n?n.title||"Sans titre":e.noteTitle||"Note jointe";
  const text=n?plain(n.html):"";return el("a",{className:"note",href:NOTES+"#note="+e.noteId,textContent:"Note : "+name+(text?" — "+text:""),onclick(){play("confirm")}})}
+let askInstall=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();askInstall=e});
+const installed=()=>matchMedia("(display-mode: standalone)").matches;
+async function install(say){if(installed())return say("L'application est déjà installée.");
+ if(!askInstall)return say("Ouvre le menu ⋮ de Chrome, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
+ askInstall.prompt();await askInstall.userChoice;askInstall=null}
+const THEME=()=>{try{const t=localStorage.getItem("ff7-theme");return["ff7","sombre","clair"].includes(t)?t:"ff7"}catch{return"ff7"}};
+const setTheme=t=>{try{localStorage.setItem("ff7-theme",t)}catch{}};
 const drawAll=()=>phones.forEach(p=>p.draw());
 
 function phone(cls,label){
@@ -169,7 +184,7 @@ function phone(cls,label){
  const week=el("div",{className:"week",hidden:true}),dayCard=el("div",{className:"card"},dayTitle,list);
  const prev=btn("◀",()=>step(-1),{ariaLabel:"Précédent"}),next=btn("▶",()=>step(1),{ariaLabel:"Suivant"});
  const tabs=el("div",{className:"tabs"},...["Mois","Semaine"].map((t,i)=>btn(t,()=>{weekly=!!i;if(!weekly)view=new Date(day(sel).getFullYear(),day(sel).getMonth(),1);fx("confirm");draw()})));
- const head=el("div",{className:"card bar"},el("b",{textContent:"Agenda",style:"flex:1"}),el("small",{textContent:"v0.9 "}));
+ const head=el("div",{className:"card bar"},el("b",{textContent:"Agenda",style:"flex:1"}),el("small",{textContent:"v1.0 "}));
  const note=el("p",{className:"msg",role:"status"});
  const file=el("input",{type:"file",accept:".json,application/json",hidden:true,onchange:async()=>{
   try{const n=await importer(file.files[0]);note.textContent=n+" rendez-vous importés.";fx("save")}catch{note.textContent="Ce fichier n'est pas une sauvegarde de l'agenda.";fx("error")}file.value=""}});
@@ -177,6 +192,8 @@ function phone(cls,label){
   btn("Exporter (sauvegarde JSON)",async()=>{try{await exporter();note.textContent="Sauvegarde créée.";fx("save")}catch{note.textContent="Export annulé.";fx("cancel")}}),
   btn("Importer une sauvegarde",()=>{fx("confirm");file.click()}));
  if(cls==="ff7")menu.append(btn(sound?"Son : oui":"Son : non",function(){sound=!sound;this.textContent=sound?"Son : oui":"Son : non";try{localStorage.setItem("son",sound?"1":"0")}catch{}play("confirm")}));
+ for(const[t,n]of THEMES)menu.append(btn("Thème "+n+(t===cls?" ✓":""),()=>{setTheme(t);if(t==="ff7")play("confirm");mount(t)}));
+ menu.append(el("a",{href:NOTES,textContent:"Ouvrir le bloc-notes"}),btn("Installer l'application",()=>{fx("confirm");install(m=>note.textContent=m)}));
  menu.append(btn("Fermer",()=>{menu.hidden=true;fx("cancel")}),note,file);
  head.prepend(btn("☰",()=>{menu.hidden=!menu.hidden;note.textContent="";fx(menu.hidden?"cancel":"confirm")},{ariaLabel:"Menu"}));
  function draw(){
@@ -222,14 +239,12 @@ function phone(cls,label){
  reset();phones.push({cls,fig,draw,fill(i,t){reset();nid.value=i;ntitle.value=t;title.value=t.slice(0,120);labels();msg.textContent="Choisis la date, puis Valider."}})}
 
 const THEMES=[["ff7","FF7"],["sombre","Google sombre"],["clair","Google clair"]];
-THEMES.forEach(t=>phone(...t));drawAll();
+function mount(t){phones.length=0;$("phones").textContent="";document.documentElement.dataset.ph=t;phone(t,"");drawAll()}
+mount(THEME());
+
 function fromNote(){const h=new URLSearchParams(location.hash.slice(1)),i=h.get("note"),t=h.get("titre");if(!NID.test(i||"")||!t)return;
  phones.forEach(p=>p.fill(i,t));try{history.replaceState(null,"",location.pathname+location.search)}catch{}}
 fromNote();addEventListener("hashchange",fromNote);addEventListener("storage",drawAll);
-function show(v){for(const p of phones)p.fig.hidden=v!=="tous"&&v!==p.cls;for(const b of $("tabs").children)b.setAttribute("aria-pressed",b.dataset.v===v);try{localStorage.setItem("agenda-vue",v)}catch{}}
-$("tabs").append(...[["tous","Les 3"],...THEMES].map(([v,t])=>{const b=btn(t,()=>show(v));b.dataset.v=v;return b}));
-let v;try{v=localStorage.getItem("agenda-vue")}catch{}show(v||(innerWidth<960||matchMedia("(display-mode: standalone)").matches?"ff7":"tous"));
-
 (async()=>{if(!window.claude?.use)return;
  claude.use("downloads").then(x=>dl=x);
  const[d,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!d||!u)return;
@@ -239,4 +254,22 @@ let v;try{v=localStorage.getItem("agenda-vue")}catch{}show(v||(innerWidth<960||m
  col.onSnapshot(s=>{events=Object.fromEntries(s.docs.map(x=>[x.data().id,x.data()]));$("info").textContent="Sauvegarde en ligne, visible par toi seul.";drawAll()});
 })().catch(fail);
 }
-</script></body></html>
+</script><script>
+// bouton retour d'Android : ferme l'écran ouvert ; à l'accueil, l'application se ferme
+{
+const root=document.getElementById("phones"),q=s=>root.querySelector(s),btn=t=>[...root.querySelectorAll("button")].find(b=>b.textContent===t&&b.offsetParent!==null);
+// écrans ouverts, du plus récent au plus ancien, avec la façon de les fermer
+const layers=()=>[
+ q(".veil:not([hidden])")&&(()=>[...root.querySelectorAll(".veil button")].find(b=>b.textContent==="Annuler").click()),
+ q(".menu:not([hidden])")&&(()=>btn("Fermer").click()),
+ q(".week:not([hidden])")&&(()=>btn("Mois").click()),
+ q("form .acts button:not(.main):not([hidden])")&&(()=>btn("Annuler").click()),
+].filter(Boolean);
+let level=0,skip=false;
+const sync=()=>{if(skip)return;const d=layers().length;try{if(d>level){while(level<d)history.pushState({level:++level},"")}else if(d<level){const n=d-level;level=d;skip=true;history.go(n)}}catch{}};
+addEventListener("popstate",e=>{if(skip){skip=false;return sync()}const l=e.state?.level||0;
+ if(l<level){level=l;layers()[0]?.()}else level=l;setTimeout(sync)});
+new MutationObserver(()=>setTimeout(sync)).observe(root,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden"]});
+}
+</script>
+</body></html>
