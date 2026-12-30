@@ -1,7 +1,7 @@
 // Réseau d'abord (pour recevoir les mises à jour), copie locale si hors ligne.
-const CACHE = "ff7-apps-1";
+const CACHE = "ff7-apps-2";
 const FILES = ["./", "index.html", "agenda.html", "bloc-notes.html", "agenda.webmanifest", "bloc-notes.webmanifest",
-  "icons/agenda.svg", "icons/bloc-notes.svg", "icons/agenda-192.png", "icons/bloc-notes-192.png"];
+  "apps.webmanifest", "icons/ff7-apps-192.png", "icons/agenda.svg", "icons/bloc-notes.svg", "icons/agenda-192.png", "icons/bloc-notes-192.png"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {

@@ -1,0 +1,23 @@
+{
+ "id": "./index.html",
+ "name": "FF7 Apps",
+ "short_name": "FF7 Apps",
+ "lang": "fr",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#000000",
+ "theme_color": "#000050",
+ "icons": [
+  {
+   "src": "icons/ff7-apps-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/ff7-apps-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
