@@ -1,5 +1,9 @@
 # Bloc-notes FF7 : suivi
 
+## v1.0 (30/12/2026)
+- Plein écran avec un seul thème choisi dans le menu, bouton retour Android, installation
+- Empreinte simulée retirée
+
 ## Maquette v0.1 (30/12/2026)
 - 3 thèmes côte à côte : FF7 (avec sons), Google sombre, Google clair
 - Une note par ligne avec défilement, recherche, création, modification, suppression en 2 appuis
