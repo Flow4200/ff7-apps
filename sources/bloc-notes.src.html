@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Bloc-notes FF7</title>
+<meta name="claude:search" content="Maquette cliquable d'un bloc-notes pour téléphone, montrée côte à côte en trois thèmes : menu de jeu de rôle rétro avec sons, Google sombre et Google clair. On crée, cherche, met en forme, épingle et supprime des notes.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%20xmlns%3Ac2pa%3D%22http%3A//c2pa.org/manifest%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22wnotes%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%230000d0%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23000028%22/%3E%3C/linearGradient%3E%3CradialGradient%20id%3D%22onotes%22%20cx%3D%22.35%22%20cy%3D%22.3%22%20r%3D%22.75%22%3E%3Cstop%20stop-color%3D%22%238dffb0%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%2312a04a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2304401c%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%22484%22%20height%3D%22484%22%20rx%3D%2284%22%20fill%3D%22url%28%23wnotes%29%22%20stroke%3D%22%23eceef2%22%20stroke-width%3D%2224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2234%22%20width%3D%22444%22%20height%3D%22444%22%20rx%3D%2266%22%20fill%3D%22none%22%20stroke%3D%22%2366688c%22%20stroke-width%3D%2210%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22140%22%20width%3D%22270%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22208%22%20width%3D%22270%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22276%22%20width%3D%22200%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%22120%22%20y%3D%22344%22%20width%3D%22120%22%20height%3D%2230%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22388%22%20cy%3D%22388%22%20r%3D%2276%22%20fill%3D%22url%28%23onotes%29%22%20stroke%3D%22%23000%22%20stroke-width%3D%2210%22/%3E%3Cellipse%20cx%3D%22362%22%20cy%3D%22358%22%20rx%3D%2222%22%20ry%3D%2214%22%20fill%3D%22%23fff%22%20opacity%3D%22.75%22/%3E%3Cmetadata%3E%3Cc2pa%3Amanifest%3EAAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxN2M2YmViYi04ZmI5LTRlMTYtYmMyZS03MTVmYzgyNjI3N2QAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLhqze5TUpmj/nAJRDa6s3MAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDoxMTZlZTViMi1hN2U4LTQ5ZWUtOWYwNS00NzFmYThmZjA3ZjNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoIqscSLaPpuEAgRnERjAGQAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggMyy1JmUrGgqw27t1/B9DEX0IBmZDfiPTtDfEuncnha%2BkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaN8XgZAmgwk/OQ1cfNcMuKgAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIFTKINCgr88tI/Pz8WDrIvgFakRS2GhNVNsa0MI0nvEeZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQQ%2BZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjE3YzZiZWJiLThmYjktNGUxNi1iYzJlLTcxNWZjODI2Mjc3ZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjlmNjIwODU4LTViZjItNDIzMC04M2FiLTY3NGYyNmE0NzVhYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAzLLUmZSsaCrDbu3X8H0MRfQgGZkN%2BI9O0N8S6dyeFr6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggfHGtmQ8mP25H/ScR%2Bvq/ZzaiJNU4ggJ79cES9jc/JL2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggcuAKYoQsPl8bQsEh7rFKSSrR1TVheUbquBiWI3yfizV0Y2xhaW1fZ2VuZXJhdG9yX2luZm%2BjZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj%2BOPEz5o%2BnMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1%2BUCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9%2B1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQJKrBOK7KPdMMyy32ytwD%2B3yajLp0445zMx3h%2BZrIG29I0y1gA99snWrUSlW7SUionPy7LtreGapzc8slz/t9XA%3D%3C/c2pa%3Amanifest%3E%3C/metadata%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#e8eaed,#17181b);--pink:light-dark(#202124,#e8eaed)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--page);color:var(--pink);font:16px/1.45 Roboto,system-ui,sans-serif;padding:16px}
+h1{font-size:22px;text-align:center}body>p{text-align:center;font-size:14px;margin-bottom:12px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;min-width:44px}
+:focus-visible{outline:2px solid var(--ac,#1a73e8);outline-offset:-2px}
+#phones{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;justify-content:safe center;padding-bottom:8px}
+figure{flex:1 0 300px;max-width:390px;scroll-snap-align:center}
+figcaption{text-align:center;font-weight:500;margin-bottom:6px}
+.phone{height:min(680px,calc(100vh - 140px));min-height:520px;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:28px;border:6px solid #3c4043;background:var(--bg);color:var(--ink);overflow:hidden;position:relative}
+.clair{color-scheme:light;--bg:#f8f9fa;--card:#fff;--ink:#202124;--dim:#5f6368;--line:#dadce0;--ac:#1a73e8;--onac:#fff}
+.sombre{color-scheme:dark;--bg:#111214;--card:#1f2023;--ink:#e8eaed;--dim:#9aa0a6;--line:#3c4043;--ac:#8ab4f8;--onac:#062e6f}
+.ff7{--tl:#0000b0;--tr:#000080;--bl:#000050;--br:#000020;color-scheme:dark;--bg:#000;--ink:#f0f0f4;--dim:#38c8e8;--line:#8a8ca8;--ac:#fff;font-family:FF7,monospace;text-shadow:2px 2px #000}
+.bar{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:14px;padding:4px 8px}
+.bar b{flex:1;font-size:19px;padding-left:6px}
+.body{flex:1;min-height:0;overflow-y:auto;background:var(--card);border-radius:14px;padding:4px 0}
+input{width:100%;min-height:44px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0 16px;font-size:16px}
+.row{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);min-height:52px}
+.row span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.row small{color:var(--dim);font-size:13px}
+.row i{font-style:normal;width:16px;color:var(--ac)}
+.main{background:var(--ac);color:var(--onac);border-radius:24px;font-weight:500;min-height:48px;flex:none}
+.tools{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;background:var(--card);border-radius:14px;padding:2px 4px}
+.tools button{white-space:nowrap;border-radius:8px}.tools button[aria-pressed=true]{background:var(--line)}
+.tools .c::before{content:"";display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--c);border:1px solid var(--line);vertical-align:middle}
+.title{border-radius:12px;font-weight:700}
+.text{flex:1;min-height:0;overflow-y:auto;background:var(--card);border-radius:14px;padding:12px 14px;overflow-wrap:anywhere;outline-offset:-2px}
+.text ul{padding-left:22px}.text font[color="#010101"]{color:inherit}
+.none{padding:16px;color:var(--dim)}
+.ff7 .bar,.ff7 .body,.ff7 .text,.ff7 .tools,.ff7 input,.ff7 .main{background:radial-gradient(ellipse 95% 95% at 0 0,var(--tl),#0000 74%),radial-gradient(ellipse 95% 95% at 100% 0,var(--tr),#0000 74%),radial-gradient(ellipse 95% 95% at 0 100%,var(--bl),#0000 74%),radial-gradient(ellipse 95% 95% at 100% 100%,var(--br),#0000 74%),linear-gradient(135deg,var(--tl),var(--br));border:2px solid #eceef2;border-radius:6px;box-shadow:inset 0 0 0 1px #989aa8,inset 0 0 0 2px #44466c,inset 0 0 0 3px #181a48,0 0 0 1px #7e808a;color:var(--ink);font-weight:400;text-shadow:2px 2px #000}
+.ff7,.ff7 input{font-size:21px}.ff7 .bar b{font-size:24px}.ff7 .text{font-size:22px;line-height:1.6}.ff7 input::placeholder{color:#b8b8d0}
+.ff7 .row{border-bottom:0}.ff7 .row i{width:30px;height:18px;flex:none;visibility:hidden;background:var(--hand) center/contain no-repeat;image-rendering:pixelated;font-size:0}
+.ff7 .row:hover i,.ff7 .row:focus-visible i{visibility:visible}.ff7 .row small{color:#38c8e8;font-size:17px}
+.ff7 .tools button[aria-pressed=true]{background:#3a3ad0}
+.icon{font-size:22px;flex:none}
+select,.field{min-height:44px;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:0 8px;max-width:100%}
+.veil{position:absolute;inset:0;background:#0009;display:flex;z-index:2}
+.drawer{width:82%;background:var(--bg);overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.drawer button.row,.sheet button{flex:none}
+.sheet{flex:1;min-height:0;overflow-y:auto;background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sheet h2{font-size:1em;color:var(--dim);margin-top:6px}
+.sheet button,.drawer .add button{border:1px solid var(--line);border-radius:10px;padding:0 12px}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.line>*{flex:1}
+.sheet button[aria-pressed=true]{background:var(--ac);color:var(--onac)}
+.sheet small{color:var(--dim);font-size:13px}
+.sw{min-width:44px;border-radius:50%!important;flex:none!important;width:44px;height:44px}
+input[type=color]{width:48px;height:44px;flex:none;padding:2px;border-radius:8px}
+.lock{position:absolute;inset:0;z-index:3;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:12px;padding:24px;text-align:center}
+.text a{color:var(--link);text-decoration:underline;cursor:pointer}
+.clair{--link:#1a73e8}.sombre{--link:#8ab4f8}.ff7{--link:#ffe45c}
+.s .text{font-size:14px}.l .text{font-size:20px}.ff7.s .text{font-size:19px}.ff7.l .text{font-size:27px}
+.ff7 select,.ff7 .field{background:var(--bl);border-color:#8a8ca8}.ff7 .drawer{background:#000}
+.ff7 .sheet,.ff7 .drawer .row{background:linear-gradient(135deg,var(--tl),var(--br));border:2px solid #eceef2;border-radius:6px}
+.ff7 .sheet button,.ff7 .drawer .add button{border-color:#eceef2}.ff7 .sheet button[aria-pressed=true]{background:#3a3ad0;color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:6px;flex:none}.links button{border:1px solid var(--line);border-radius:18px;padding:0 12px;background:var(--card);font-size:.85em}
+.links button[aria-pressed=true]{background:#c5221f;color:#fff;border-color:#c5221f}.links small{width:100%;color:var(--dim);font-size:13px}
+</style></head><body>
+<h1>Bloc-notes FF7</h1>
+<p>Maquette à essayer, avec des notes d'exemple. Les trois thèmes partagent les mêmes notes.</p>
+<main id="phones"></main>
+<script src="ff7-assets.js"></script>
+<script>
+{
+const A=window.FF7||{snd:{}};
+if(A.font){new FontFace("FF7",`url(${A.font})`).load().then(f=>document.fonts.add(f));document.documentElement.style.setProperty("--hand",`url("${A.cursor}")`)}
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const btn=(text,fn,p={})=>el("button",{type:"button",textContent:text,onclick:fn,...p});
+
+// Sons (thème FF7 uniquement)
+let sound=true,ac,buf={},last=0;
+async function play(n){if(!sound||!A.snd[n])return;try{ac??=new AudioContext();await ac.resume();
+ buf[n]??=await ac.decodeAudioData(Uint8Array.from(atob(A.snd[n]),c=>c.charCodeAt(0)).buffer);
+ const s=ac.createBufferSource(),g=ac.createGain();s.buffer=buf[n];g.gain.value=.38;s.connect(g).connect(ac.destination);s.start()}catch{}}
+
+// Données : on ne garde que les balises de mise en forme
+const OK=/^(B|STRONG|I|EM|U|S|STRIKE|UL|LI|BR|DIV|FONT|SPAN)$/;
+function clean(html){const t=new DOMParser().parseFromString(html,"text/html").body;
+ for(const n of[...t.querySelectorAll("*")].reverse()){if(!OK.test(n.tagName)){n.replaceWith(...n.childNodes);continue}
+  for(const a of[...n.attributes])if(!(a.name==="color"&&/^#[0-9a-f]{6}$/i.test(a.value)))n.removeAttribute(a.name)}
+ return t.innerHTML}
+const day=86400000,now=Date.now();
+const seed=[["Liste de courses","<ul><li>Pain</li><li>Café</li><li><b>Potions (x3)</b></li><li>Piles</li></ul>",1,"Maison"],["Idées cadeaux","Un livre, des <i>écouteurs</i>"],["Films à voir","<font color=\"#e8710a\">Le week-end prochain</font>"],["Liens utiles","Le style FF7 : https://www.materia-ui.com"],["Recette des crêpes","250 g de farine, 4 œufs, 1/2 l de lait",0,"Maison"],["Valise","Chargeur, papiers, veste"],["Sport","Mardi et jeudi"],["Maison","Changer l'ampoule de l'entrée",0,"Maison"],["À appeler","Garagiste"],["Projets 2027","Finir l'appli !",0,"Idées"]]
+ .map(([title,html,pin,folder],i)=>({id:"n"+i,title,html,pin:!!pin,folder:folder||"",at:now-i*day}));
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const valid=n=>n&&typeof n.id==="string"&&typeof n.title==="string"&&typeof n.html==="string";
+let notes=read("blocnotes",seed).filter(valid).filter(n=>!n.del||now-n.del<30*day);
+let folders=read("bn-dossiers",["Maison","Idées"]);
+const set=Object.assign({size:"m",sound:true,colors:["#0000b0","#000080","#000050","#000020"],pin:"",bio:false},read("bn-reglages",{}));
+sound=set.sound;
+const keep=()=>{write("blocnotes",notes);write("bn-dossiers",folders)};
+const saveSet=()=>{set.sound=sound;write("bn-reglages",set);drawAll()};
+const plain=h=>new DOMParser().parseFromString(h.replace(/<\/(li|div)>|<br>/g," $&"),"text/html").body.textContent;
+// Agenda : mêmes données (clé « agenda ») quand les deux pages sont sur la même adresse
+const events=()=>{const e=read("agenda",{});return e&&typeof e==="object"?e:{}};
+
+// Dictée : ponctuation dite à voix haute, majuscules, sans les « euh »
+function tidy(t,before){
+ t=" "+t.trim()+" ";
+ t=t.replace(/ (euh|heu)(?= )/gi,"");
+ for(const[re,v]of[[/ point d['’]interrogation(?= )/gi," ?"],[/ point d['’]exclamation(?= )/gi," !"],[/ points? de suspension(?= )/gi,"…"],[/ deux[ -]points(?= )/gi," :"],[/ point[ -]virgule(?= )/gi," ;"],[/ virgule(?= )/gi,","],[/ point final(?= )/gi,"."],[/ (à la ligne|nouvelle ligne)(?= )/gi," \n"],[/ point(?= +(\n|$))/gi,"."]])t=t.replace(re,v);
+ t=t.replace(/ +([,.…])/g,"$1").replace(/ *\n */g,"\n").replace(/^ +| +$/g,"");
+ const start=!before.trim()||/[.!?…]\s*$|\n$/.test(before);
+ t=t.replace(/([.!?…]\s+|\n)(\p{Ll})/gu,(m,a,b)=>a+b.toUpperCase());
+ if(start)t=t.replace(/^\p{Ll}/u,c=>c.toUpperCase());
+ return (before&&!/\s$/.test(before)&&!/^[,.…\n]/.test(t)?" ":"")+t}
+const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
+let mic=null;
+const stopMic=()=>{const m=mic;mic=null;m?.rec.stop();m?.off()};
+
+const phones=[];const drawAll=()=>phones.forEach(p=>p.draw());
+let locked=!!set.pin;
+
+// Liens : les adresses du texte deviennent cliquables
+function linkify(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),all=[];while(w.nextNode())all.push(w.currentNode);
+ for(const t of all){if(t.parentElement.closest("a"))continue;const parts=t.data.split(/(https?:\/\/[^\s<>"]+[^\s<>".,;:!?)])/);if(parts.length<2)continue;
+  t.replaceWith(...parts.map((x,i)=>i%2?el("a",{href:x,textContent:x,target:"_blank",rel:"noopener noreferrer"}):x))}}
+
+// Sauvegarde : fichier choisi une fois, puis réécrit en quittant une note
+const data=()=>JSON.stringify({app:"bloc-notes-ff7",date:new Date().toISOString(),dossiers:folders,notes},null,1);
+const NAME="bloc-notes-sauvegarde.json";
+let file=null,status="Aucun fichier de sauvegarde choisi.",changed=false;
+const idb=(mode,fn)=>new Promise((ok,ko)=>{const o=indexedDB.open("bn",1);o.onupgradeneeded=()=>o.result.createObjectStore("k");o.onerror=ko;o.onsuccess=()=>{const q=fn(o.result.transaction("k",mode).objectStore("k"));q.onsuccess=()=>ok(q.result);q.onerror=ko}});
+idb("readonly",s=>s.get("file")).then(h=>{if(h){file=h;status="Sauvegarde automatique : "+h.name;drawAll()}}).catch(()=>{});
+async function writeTo(h){if(await h.queryPermission({mode:"readwrite"})!=="granted"&&await h.requestPermission({mode:"readwrite"})!=="granted")throw 0;
+ const w=await h.createWritable();await w.write(data());await w.close()}
+async function autosave(){if(!file||!changed)return;changed=false;try{await writeTo(file);status="Sauvegardé dans "+file.name+" à "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}catch{changed=true;status="Sauvegarde non faite. Appuie sur « Sauvegarder maintenant »."}}
+const download=name=>{const a=el("a",{href:URL.createObjectURL(new Blob([data()],{type:"application/json"})),download:name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+async function pick(name,isDefault){
+ if(!window.showSaveFilePicker){download(name);status="Fichier téléchargé : "+name;return drawAll()}
+ try{const h=await showSaveFilePicker({suggestedName:name,types:[{accept:{"application/json":[".json"]}}]});await writeTo(h);
+  if(isDefault){file=h;await idb("readwrite",s=>s.put(h,"file")).catch(()=>{});status="Sauvegarde automatique : "+h.name}else status="Copie enregistrée : "+h.name}
+ catch(e){if(e?.name!=="AbortError"){download(name);status="Ce navigateur ne permet pas la sauvegarde automatique ici. Fichier téléchargé."}}
+ drawAll()}
+async function restore(f){try{const d=JSON.parse(await f.text()),list=d.notes.filter(valid);if(!list.length)throw 0;
+ for(const n of list){const m={id:n.id,title:n.title,html:clean(n.html),pin:!!n.pin,folder:String(n.folder||""),at:+n.at||Date.now(),del:+n.del||0},i=notes.findIndex(x=>x.id===m.id);i<0?notes.push(m):notes[i]=m}
+ folders=[...new Set([...folders,...(d.dossiers||[]).map(String)])];keep();status=list.length+" notes importées."}catch{status="Ce fichier n'est pas une sauvegarde valide."}drawAll()}
+const hash=async t=>[...new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode("bn"+t)))].map(b=>b.toString(16).padStart(2,"0")).join("");
+
+const THEMES={ff7:"Final Fantasy VII",sombre:"Google sombre",clair:"Google clair"};
+const FF7C={Bleu:["#0000b0","#000080","#000050","#000020"],Vert:["#007458","#005442","#003428","#001812"],Rouge:["#941628","#6e1020","#440814","#20040a"],Violet:["#5c1c94","#421270","#280a48","#120424"],Ardoise:["#242636","#181a26","#10121c","#06070c"],Or:["#8a6410","#684a0c","#402c06","#1e1402"]};
+
+function phone(start){
+ const box=el("div"),cap=el("figcaption"),s={theme:start,id:null,q:"",view:"notes",folder:null,menu:false,armed:""};
+ const p={draw,has:x=>box.contains(x),open:id=>{s.id=id;s.menu=false;draw()}};phones.push(p);
+ document.getElementById("phones").append(el("figure",{},cap,box));
+ const fx=n=>s.theme==="ff7"&&play(n);
+ const others=()=>phones.forEach(o=>o!==p&&!(mic&&o.has(mic.button))&&o.draw());
+ const go=(view,folder=null)=>{stopMic();Object.assign(s,{view,folder,id:null,menu:false,armed:""});autosave().then(others);fx("confirm");draw()};
+ const open=id=>{Object.assign(s,{id,armed:""});fx("confirm");draw()};
+ const twice=(key,label,fn,prop={})=>btn(s.armed===key?"Confirmer ?":label,()=>{if(s.armed!==key){s.armed=key;fx("cursor");return draw()}s.armed="";fn()},prop);
+ let hover;box.addEventListener("pointerover",e=>{const b=e.target.closest("button");if(b&&b!==hover&&e.pointerType==="mouse"){hover=b;fx("cursor")}});
+ const burger=()=>btn("☰",()=>{s.menu=true;fx("confirm");draw()},{className:"icon",ariaLabel:"Menu"});
+ const head=(title,...k)=>el("div",{className:"bar"},burger(),el("b",{textContent:title}),...k);
+
+ function list(){
+  const trash=s.view==="trash",rows=el("div",{className:"body"});
+  const fill=()=>{const q=s.q.toLowerCase();
+   const found=notes.filter(n=>!!n.del===trash&&(trash||s.folder===null||n.folder===s.folder)&&(n.title+" "+plain(n.html)).toLowerCase().includes(q)).sort((a,b)=>b.pin-a.pin||b.at-a.at);
+   rows.replaceChildren(...found.map(n=>{
+    const info=el("small",{className:n.pin?"pin":"",textContent:n.pin&&!trash?"Épinglée":new Date(n.del||n.at).toLocaleDateString("fr-FR",{day:"numeric",month:"short"})});
+    const cells=[el("i",{textContent:"›"}),el("span",{textContent:n.title||"Sans titre"}),info];
+    if(!trash){const b=btn("",()=>open(n.id),{className:"row"});b.append(...cells);return b}
+    return el("div",{className:"row line"},el("span",{textContent:n.title||"Sans titre"}),info,btn("Restaurer",()=>{n.del=0;changed=true;keep();fx("save");draw();others()}),twice(n.id,"Effacer",()=>{notes=notes.filter(x=>x!==n);changed=true;keep();fx("error");draw();others()}))}));
+   if(!found.length)rows.append(el("p",{className:"none",textContent:q?"Aucune note trouvée.":trash?"La corbeille est vide.":"Aucune note ici."}))};
+  const search=el("input",{id:"q-"+phones.indexOf(p),placeholder:"Rechercher",value:s.q,ariaLabel:"Rechercher",oninput(){s.q=this.value;fill()}});
+  fill();
+  const parts=[head(trash?"Corbeille":s.folder??"Notes"),search,rows];
+  parts.push(trash?el("p",{className:"none",textContent:"Les notes sont effacées après 30 jours."}):btn("+ Nouvelle note",()=>{const n={id:"n"+Date.now(),title:"",html:"",pin:false,folder:s.folder||"",at:Date.now()};notes.push(n);changed=true;keep();others();open(n.id)},{className:"main"}));
+  box.replaceChildren(...parts);
+ }
+
+ function note(n){
+  const touch=()=>{n.at=Date.now();changed=true;keep();others()};
+  const title=el("input",{className:"title",id:"t-"+phones.indexOf(p),placeholder:"Titre",ariaLabel:"Titre",maxLength:120,value:n.title,oninput(){n.title=this.value;touch()}});
+  const text=el("div",{className:"text",contentEditable:"true",role:"textbox",ariaLabel:"Texte de la note",innerHTML:clean(n.html)});
+  linkify(text);
+  const save=()=>{n.html=clean(text.innerHTML);touch()};
+  text.oninput=save;
+  text.onblur=()=>{text.innerHTML=clean(text.innerHTML);linkify(text)};
+  text.onclick=e=>{const a=e.target.closest("a");if(a){e.preventDefault();window.open(a.href,"_blank","noopener,noreferrer")}};
+  text.onpaste=e=>{e.preventDefault();document.execCommand("insertText",false,e.clipboardData.getData("text/plain"))};
+  const toggles=[];
+  const tool=(label,cmd,name,val,pr={})=>{const b=btn(label,()=>{text.focus();document.execCommand("styleWithCSS",false,false);document.execCommand(cmd,false,val);save();state()},{ariaLabel:name,title:name,...pr});
+   b.onpointerdown=e=>e.preventDefault();if(!val)toggles.push([b,cmd]);return b};
+  const state=()=>toggles.forEach(([b,c])=>b.ariaPressed=document.queryCommandState(c));
+  text.onkeyup=text.onpointerup=state;
+  const colors=[["Couleur normale","#010101"],["Rouge","#e8453c"],["Orange","#e8710a"],["Vert","#1e9e50"],["Bleu",s.theme==="ff7"?"#38c8e8":"#3b82f6"]]
+   .map(([name,c])=>{const b=tool("","foreColor",name,c,{className:"c"});b.style.setProperty("--c",c==="#010101"?"var(--ink)":c);return b});
+  const style=(t,css,cmd,name)=>{const b=tool(t,cmd,name);b.style.cssText=css;return b};
+  const tools=el("div",{className:"tools"},style("G","font-weight:700","bold","Gras"),style("I","font-style:italic","italic","Italique"),style("S","text-decoration:underline","underline","Souligné"),style("ab","text-decoration:line-through","strikeThrough","Barré"),tool("• Puces","insertUnorderedList","Liste à puces"),...colors);
+  const where=el("select",{ariaLabel:"Dossier",onchange(){n.folder=this.value;touch();fx("save")}},el("option",{value:"",textContent:"Sans dossier"}),...folders.map(f=>el("option",{value:f,textContent:f})));
+  where.value=n.folder||"";
+  const back=btn("‹ Retour",()=>{stopMic();s.id=null;s.armed="";autosave().then(drawAll);fx("cancel");draw()});
+  const pin=btn(n.pin?"Désépingler":"Épingler",()=>{n.pin=!n.pin;touch();fx("save");draw()});
+  const del=btn("Supprimer",()=>{stopMic();n.del=Date.now();n.pin=false;s.id=null;changed=true;keep();autosave();fx("error");draw();others()});
+  const info=el("small",{role:"status"});
+  const speak=btn("🎤 Dicter",()=>{if(mic){const mine=mic.button===speak;stopMic();if(mine)return}
+   if(!Speech){info.textContent="La dictée n'est pas disponible dans ce navigateur.";return}
+   const rec=new Speech();rec.lang="fr-FR";rec.continuous=true;rec.interimResults=true;
+   const off=()=>{speak.textContent="🎤 Dicter";speak.ariaPressed="false"};
+   rec.onresult=e=>{if(!text.isConnected)return stopMic();let heard="";
+    for(let i=e.resultIndex;i<e.results.length;i++){const x=e.results[i];
+     if(!x.isFinal){heard+=x[0].transcript;continue}
+     const add=tidy(x[0].transcript,text.innerText.replace(/\n$/,""));
+     add.split("\n").forEach((part,j)=>{if(j)text.append(el("br"));if(part)text.append(part)});save()}
+    info.textContent=heard||"Je t'écoute…"};
+   rec.onerror=e=>{info.textContent=e.error==="not-allowed"?"Autorise le micro pour dicter.":e.error==="network"?"La dictée a besoin d'internet.":"Dictée interrompue."};
+   rec.onend=()=>{if(mic?.rec===rec)mic=null;off()};
+   try{rec.start()}catch{info.textContent="Impossible de démarrer le micro.";return}
+   mic={rec,off,button:speak};speak.textContent="■ Arrêter";speak.ariaPressed="true";info.textContent="Je t'écoute… Dis « virgule », « point » ou « à la ligne »."},{ariaPressed:"false"});
+  const linked=Object.values(events()).filter(e=>e&&e.noteId===n.id).sort((a,b)=>String(a.date).localeCompare(b.date));
+  const links=el("div",{className:"links"},speak,btn("📅 Ajouter à l'agenda",()=>toAgenda(n)),
+   ...linked.map(e=>btn("✓ "+new Date(e.date+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+(e.time?" "+e.time:""),()=>{info.textContent="Rendez-vous « "+e.title+" » dans l'agenda."})),info);
+  box.replaceChildren(el("div",{className:"bar"},back,el("b"),pin,del),title,where,tools,links,text);
+ }
+
+ // Ouvre l'agenda avec la note à joindre (même dossier en local, ../agenda/ en ligne)
+ function toAgenda(n){
+  stopMic();const online=/\/bloc-notes\/(index\.html)?$/.test(location.pathname);
+  location.href=(online?"../agenda/index.html":"agenda.html")+"#note="+encodeURIComponent(n.id)+"&titre="+encodeURIComponent((n.title||plain(n.html)||"Note").slice(0,120));
+ }
+
+ function settings(){
+  const h=t=>el("h2",{textContent:t}),line=(...k)=>el("div",{className:"line"},...k),small=t=>el("small",{textContent:t});
+  const choice=(label,on,fn)=>btn(label,()=>{fn();fx("save");saveSet()},{ariaPressed:String(on)});
+  const k=[h("Taille du texte"),line(...[["s","Petit"],["m","Normal"],["l","Grand"]].map(([v,t])=>choice(t,set.size===v,()=>set.size=v)))];
+  if(s.theme==="ff7"){
+   k.push(h("Sons"),line(choice("Oui",sound,()=>sound=true),choice("Non",!sound,()=>sound=false)),h("Couleur des fenêtres"));
+   k.push(line(...Object.entries(FF7C).map(([name,c])=>{const b=choice("",set.colors.join()===c.join(),()=>set.colors=[...c]);b.className="sw";b.title=b.ariaLabel=name;b.style.background=`linear-gradient(135deg,${c[0]},${c[3]})`;return b})));
+   k.push(small("Personnalisé : haut gauche, haut droit, bas gauche, bas droit"),line(...set.colors.map((c,i)=>el("input",{type:"color",value:c,ariaLabel:["Coin haut gauche","Coin haut droit","Coin bas gauche","Coin bas droit"][i],onchange(){set.colors[i]=this.value;saveSet()}}))));
+  }
+  const input=el("input",{type:"file",accept:".json,application/json",hidden:true,onchange(){this.files[0]&&restore(this.files[0])}});
+  k.push(h("Sauvegarde"),small(status),btn(file?"Sauvegarder maintenant":"Choisir le fichier de sauvegarde",()=>{if(!file)return pick(NAME,true);changed=true;autosave().then(drawAll)}),
+   btn("Sauvegarder sous…",()=>pick("bloc-notes-"+new Date().toLocaleDateString("sv")+".json",false)),btn("Importer une sauvegarde",()=>input.click()),input);
+  k.push(h("Verrouillage"));
+  if(set.pin){k.push(line(btn("Verrouiller maintenant",()=>{locked=true;drawAll()}),twice("unlock","Retirer le code",()=>{set.pin="";set.bio=false;saveSet()})),
+    choice("Empreinte / Windows Hello (simulé)",set.bio,()=>set.bio=!set.bio))}
+  else{const code=el("input",{type:"password",inputMode:"numeric",className:"field",placeholder:"Code (4 chiffres ou plus)",ariaLabel:"Nouveau code",autocomplete:"off"});
+   k.push(code,btn("Activer le code",async()=>{if(!/^\d{4,}$/.test(code.value)){code.value="";code.placeholder="4 chiffres minimum";return}set.pin=await hash(code.value);fx("save");saveSet()}))}
+  k.push(h("Application"),btn("Installer l'application",function(){this.textContent="Disponible dans la version en ligne"}));
+  box.replaceChildren(head("Paramètres"),el("div",{className:"sheet"},...k));
+ }
+
+ function drawer(){
+  const item=(label,count,fn)=>{const b=btn("",fn,{className:"row"});b.append(el("i",{textContent:"›"}),el("span",{textContent:label}),el("small",{textContent:count??""}));return b};
+  const live=notes.filter(n=>!n.del);
+  const name=el("input",{className:"field",id:"d-"+phones.indexOf(p),placeholder:"Dossier…",ariaLabel:"Nouveau dossier",maxLength:30});
+  const add=()=>{const v=name.value.trim();if(!v||folders.includes(v))return;folders.push(v);changed=true;keep();fx("save");draw();others()};
+  name.onkeydown=e=>e.key==="Enter"&&add();
+  const d=el("div",{className:"drawer"},item("Toutes les notes",live.length,()=>go("notes")),
+   ...folders.map(f=>item("📁 "+f,live.filter(n=>n.folder===f).length,()=>go("notes",f))),
+   el("div",{className:"line add"},name,btn("Créer",add)),
+   item("Corbeille",notes.length-live.length,()=>go("trash")),item("Paramètres","",()=>go("settings")),
+   el("p",{className:"none",textContent:"Thème"}),...Object.entries(THEMES).map(([k,t])=>item(t,s.theme===k?"✓":"",()=>{s.theme=k;s.menu=false;fx("confirm");draw()})));
+  const veil=el("div",{className:"veil",onclick(e){if(e.target===this){s.menu=false;fx("cancel");draw()}}},d);
+  box.append(veil);
+ }
+
+ function lockScreen(){
+  const code=el("input",{type:"password",inputMode:"numeric",className:"field",placeholder:"Code",ariaLabel:"Code",autocomplete:"off"});
+  const unlock=()=>{locked=false;fx("confirm");drawAll()};
+  const test=async()=>{if(await hash(code.value)===set.pin)unlock();else{code.value="";code.placeholder="Code faux";fx("error")}};
+  code.onkeydown=e=>e.key==="Enter"&&test();
+  const k=[el("b",{textContent:"Bloc-notes verrouillé"}),code,btn("Déverrouiller",test,{className:"main"})];
+  if(set.bio)k.push(btn("Empreinte / Windows Hello (simulé)",unlock));
+  k.push(twice("reset","Code oublié (maquette)",()=>{set.pin="";set.bio=false;locked=false;saveSet()}));
+  box.replaceChildren(el("div",{className:"lock"},...k));
+ }
+
+ function draw(){
+  box.className="phone "+s.theme+" "+set.size;cap.textContent=THEMES[s.theme];
+  ["--tl","--tr","--bl","--br"].forEach((v,i)=>s.theme==="ff7"?box.style.setProperty(v,set.colors[i]):box.style.removeProperty(v));
+  if(locked)return lockScreen();
+  const n=notes.find(x=>x.id===s.id&&!x.del);
+  if(n)note(n);else{s.id=null;s.view==="settings"?settings():list()}
+  if(s.menu)drawer();
+ }
+ draw();
+}
+keep();
+phone("ff7");phone("sombre");phone("clair");
+const fromHash=()=>{const id=new URLSearchParams(location.hash.slice(1)).get("note");if(id&&notes.some(n=>n.id===id&&!n.del))phones[0].open(id)};
+addEventListener("hashchange",fromHash);fromHash();
+}
+</script></body></html>
