@@ -1,7 +1,7 @@
 # Icône « FF7 Apps » : dessin original en pixels (météore au-dessus d'une ville).
-import random
+import base64, io, random, re
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 random.seed(7)
 root = Path(__file__).resolve().parent.parent
 art = Image.new("RGB", (64, 64))
@@ -26,12 +26,21 @@ while x < 64:
     x += w
 d.polygon([(27, 63), (30, 40), (33, 36), (36, 40), (39, 63)], fill=(2, 6, 14))   # tour centrale
 for wy in range(43, 62, 4): d.line([(32, wy), (34, wy)], fill=(120, 255, 190))
-art.resize((512, 512), Image.NEAREST).save(root / "icons/ff7-apps-scene.png")
+big = art.resize((512, 512), Image.NEAREST)
+# grand « FF7 APPS » avec la police Reactor7 (celle des applications)
+js = (root / "sources/ff7-assets.js").read_text()
+woff = base64.b64decode(re.search(r'data:font/woff;base64,([A-Za-z0-9+/=]+)', js).group(1))
+t = ImageDraw.Draw(big)
+for text, width, y in (("FF7", 350, 300), ("APPS", 250, 420)):
+    font = ImageFont.truetype(io.BytesIO(woff), 100)
+    font = ImageFont.truetype(io.BytesIO(woff), int(100 * width / font.getlength(text)))
+    t.text((256, y), text, font=font, anchor="mm", fill=(255, 255, 255), stroke_width=12, stroke_fill=(0, 0, 70))
+big.save(root / "icons/ff7-apps-scene.png")
 S = 512
 icon = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 mask = Image.new("L", (S, S), 0)
 ImageDraw.Draw(mask).rounded_rectangle([14, 14, 498, 498], 84, fill=255)
-icon.paste(art.resize((S, S), Image.NEAREST), (0, 0), mask)
+icon.paste(big, (0, 0), mask)
 f = ImageDraw.Draw(icon)
 f.rounded_rectangle([2, 2, 510, 510], 96, outline=(236, 238, 242), width=24)     # cadre FF7
 f.rounded_rectangle([26, 26, 486, 486], 72, outline=(102, 104, 140), width=10)
