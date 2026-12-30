@@ -26,6 +26,7 @@ while x < 64:
     x += w
 d.polygon([(27, 63), (30, 40), (33, 36), (36, 40), (39, 63)], fill=(2, 6, 14))   # tour centrale
 for wy in range(43, 62, 4): d.line([(32, wy), (34, wy)], fill=(120, 255, 190))
+art.resize((512, 512), Image.NEAREST).save(root / "icons/ff7-apps-scene.png")
 S = 512
 icon = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 mask = Image.new("L", (S, S), 0)

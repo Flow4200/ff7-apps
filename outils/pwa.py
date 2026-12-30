@@ -11,7 +11,8 @@ for arg in sys.argv[1:]:
         "id": f"./{k}.html", "name": NAMES[k], "short_name": NAMES[k], "lang": "fr",
         "start_url": f"./{k}.html", "scope": f"./{k}.html", "display": "standalone",
         "background_color": "#000000", "theme_color": "#000050",
-        "icons": [{"src": f"icons/{k}-{s}.png", "sizes": f"{s}x{s}", "type": "image/png"} for s in (192, 512)],
+        "icons": [{"src": f"icons/{k}-{s}.png", "sizes": f"{s}x{s}", "type": "image/png"} for s in (192, 512)]
+                 + [{"src": f"icons/{k}-masque-{s}.png", "sizes": f"{s}x{s}", "type": "image/png", "purpose": "maskable"} for s in (192, 512)],
     }, ensure_ascii=False, indent=1) + "\n")
     html = page.read_text()
     if 'rel="manifest"' in html:
