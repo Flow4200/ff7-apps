@@ -70,6 +70,7 @@ input{width:100%;min-height:44px;background:var(--card);border:1px solid var(--l
 .ff7 .pick{border:2px solid #8a8ca8;border-radius:6px;background:#0006}
 .note{display:block;width:100%;text-align:left;padding:2px 4px 6px 36px;color:var(--dim);font-size:.85em;text-decoration:underline;overflow-wrap:anywhere}
 .veil .list button{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line)}
+.note,.veil .list button,.pick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .veil .foot{display:flex;justify-content:space-around;margin-top:8px}
 footer{font-size:12px;text-align:center;padding:4px 16px 12px;opacity:.7}
 /* application : un seul thème, tout l'écran */
@@ -117,9 +118,12 @@ async function importer(file){const list=JSON.parse(await file.text()),date=/^\d
 // liens avec le bloc-notes : les deux pages partagent la mémoire du navigateur quand elles sont au même endroit
 const NOTES=/\/agenda\/(index\.html)?$/.test(location.pathname)?"../bloc-notes/index.html":"bloc-notes.html",NID=/^[\w-]{1,60}$/;
 const readNotes=()=>{try{return JSON.parse(localStorage.getItem("blocnotes")).filter(n=>n&&!n.del&&NID.test(n.id))}catch{return[]}};
-const plain=h=>{const d=new DOMParser().parseFromString(String(h).replace(/<\/(li|div)>|<br>/g,"$& · "),"text/html");return d.body.textContent.replace(/( · )+$/,"").slice(0,90)};
-function noteLink(e){const n=readNotes().find(x=>x.id===e.noteId),name=n?n.title||"Sans titre":e.noteTitle||"Note jointe";
- const text=n?plain(n.html):"";return el("a",{className:"note",href:NOTES+"#note="+e.noteId,textContent:"Note : "+name+(text?" — "+text:""),onclick(){play("confirm")}})}
+// une note sans titre prend sa première ligne de texte comme titre
+const lines=h=>new DOMParser().parseFromString(String(h).replace(/<\/?(div|li|ul)\b[^>]*>|<br\b[^>]*>/gi,"\n$&"),"text/html").body.textContent.split("\n").map(x=>x.trim()).filter(Boolean);
+const noteName=n=>(String(n.title||"").trim()||lines(n.html)[0]||"Sans titre").slice(0,120);
+function noteLink(e){const n=readNotes().find(x=>x.id===e.noteId),name=n?noteName(n):e.noteTitle||"Note jointe";
+ const text=n?lines(n.html).slice(String(n.title||"").trim()?0:1).join(" · "):"";
+ return el("a",{className:"note",href:NOTES+"#note="+e.noteId,textContent:"Note : "+name+(text?" — "+text:""),onclick(){play("confirm")}})}
 let askInstall=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();askInstall=e});
 const installed=()=>matchMedia("(display-mode: standalone)").matches;
 async function install(say){if(installed())return say("L'application est déjà installée.");
@@ -156,7 +160,7 @@ function phone(cls,label){
   fx("confirm");paint()}
  const nid=field("hidden","Note"),ntitle=field("hidden","Titre de la note");
  const bn=btn("",()=>{const notes=readNotes(),set=(i,t)=>{nid.value=i;ntitle.value=t;close("confirm")};fx("confirm");
-  show(bn,el("h2",{textContent:"Joindre une note"}),el("div",{className:"list"},...notes.map(n=>btn(n.title||"Sans titre",()=>set(n.id,n.title||"Sans titre"),{className:n.id===nid.value?"sel":""}))),
+  show(bn,el("h2",{textContent:"Joindre une note"}),el("div",{className:"list"},...notes.map(n=>btn(noteName(n),()=>set(n.id,noteName(n)),{className:n.id===nid.value?"sel":""}))),
    ...(notes.length?[]:[el("p",{className:"none",textContent:"Aucune note trouvée. Le bloc-notes doit être ouvert avec ce même navigateur, depuis le même dossier."})]),
    el("div",{className:"foot"},btn("Aucune note",()=>set("","")),btn("Annuler",()=>close("cancel"))))},{className:"pick"});
  const pick=(fn)=>{const b=btn("",()=>fn(b),{className:"pick"});return b};
@@ -184,7 +188,7 @@ function phone(cls,label){
  const week=el("div",{className:"week",hidden:true}),dayCard=el("div",{className:"card"},dayTitle,list);
  const prev=btn("◀",()=>step(-1),{ariaLabel:"Précédent"}),next=btn("▶",()=>step(1),{ariaLabel:"Suivant"});
  const tabs=el("div",{className:"tabs"},...["Mois","Semaine"].map((t,i)=>btn(t,()=>{weekly=!!i;if(!weekly)view=new Date(day(sel).getFullYear(),day(sel).getMonth(),1);fx("confirm");draw()})));
- const head=el("div",{className:"card bar"},el("b",{textContent:"Agenda",style:"flex:1"}),el("small",{textContent:"v1.0 "}));
+ const head=el("div",{className:"card bar"},el("b",{textContent:"Agenda",style:"flex:1"}),el("small",{textContent:"v1.1 "}));
  const note=el("p",{className:"msg",role:"status"});
  const file=el("input",{type:"file",accept:".json,application/json",hidden:true,onchange:async()=>{
   try{const n=await importer(file.files[0]);note.textContent=n+" rendez-vous importés.";fx("save")}catch{note.textContent="Ce fichier n'est pas une sauvegarde de l'agenda.";fx("error")}file.value=""}});
@@ -236,7 +240,7 @@ function phone(cls,label){
   dayCard,form,veil);
  if(cls==="ff7"){let h;box.addEventListener("pointerover",e=>{const b=e.target.closest("button");if(b&&b!==h&&e.pointerType==="mouse"){h=b;play("cursor")}})}
  const fig=el("figure",{},el("figcaption",{textContent:label}),box);$("phones").append(fig);
- reset();phones.push({cls,fig,draw,fill(i,t){reset();nid.value=i;ntitle.value=t;title.value=t.slice(0,120);labels();msg.textContent="Choisis la date, puis Valider."}})}
+ reset();phones.push({cls,fig,draw,fill(i,t){const n=readNotes().find(x=>x.id===i);if(n)t=noteName(n);reset();nid.value=i;ntitle.value=t;title.value=t.slice(0,120);labels();msg.textContent="Choisis la date, puis Valider."}})}
 
 const THEMES=[["ff7","FF7"],["sombre","Google sombre"],["clair","Google clair"]];
 function mount(t){phones.length=0;$("phones").textContent="";document.documentElement.dataset.ph=t;phone(t,"");drawAll()}

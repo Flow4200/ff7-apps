@@ -1,5 +1,8 @@
 # Agenda FF7 : suivi
 
+## v1.1 (31/12/2026)
+- Note sans titre : sa première ligne sert de titre (copie précédente : src.v1.0.html)
+
 ## v1.0 (30/12/2026)
 - Application plein écran : un seul thème, choisi dans le menu et partagé avec le bloc-notes
 - Bouton retour Android, bouton « Installer », passage d'une application à l'autre depuis le menu (copie précédente : v0.9.html)
