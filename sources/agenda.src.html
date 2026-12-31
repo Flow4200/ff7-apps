@@ -188,7 +188,7 @@ function phone(cls,label){
  const week=el("div",{className:"week",hidden:true}),dayCard=el("div",{className:"card"},dayTitle,list);
  const prev=btn("◀",()=>step(-1),{ariaLabel:"Précédent"}),next=btn("▶",()=>step(1),{ariaLabel:"Suivant"});
  const tabs=el("div",{className:"tabs"},...["Mois","Semaine"].map((t,i)=>btn(t,()=>{weekly=!!i;if(!weekly)view=new Date(day(sel).getFullYear(),day(sel).getMonth(),1);fx("confirm");draw()})));
- const head=el("div",{className:"card bar"},el("b",{textContent:"Agenda",style:"flex:1"}),el("small",{textContent:"v1.1 "}));
+ const head=el("div",{className:"card bar"},el("b",{textContent:"Agenda",style:"flex:1"}),el("small",{textContent:"v1.2 "}));
  const note=el("p",{className:"msg",role:"status"});
  const file=el("input",{type:"file",accept:".json,application/json",hidden:true,onchange:async()=>{
   try{const n=await importer(file.files[0]);note.textContent=n+" rendez-vous importés.";fx("save")}catch{note.textContent="Ce fichier n'est pas une sauvegarde de l'agenda.";fx("error")}file.value=""}});
@@ -242,7 +242,7 @@ function phone(cls,label){
  const fig=el("figure",{},el("figcaption",{textContent:label}),box);$("phones").append(fig);
  reset();phones.push({cls,fig,draw,fill(i,t){const n=readNotes().find(x=>x.id===i);if(n)t=noteName(n);reset();nid.value=i;ntitle.value=t;title.value=t.slice(0,120);labels();msg.textContent="Choisis la date, puis Valider."}})}
 
-const THEMES=[["ff7","FF7"],["sombre","Google sombre"],["clair","Google clair"]];
+const THEMES=[["ff7","FF7"],["sombre","Classique sombre"],["clair","Classique clair"]];
 function mount(t){phones.length=0;$("phones").textContent="";document.documentElement.dataset.ph=t;phone(t,"");drawAll()}
 mount(THEME());
 
