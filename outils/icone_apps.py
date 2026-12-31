@@ -31,7 +31,7 @@ big = art.resize((512, 512), Image.NEAREST)
 js = (root / "sources/ff7-assets.js").read_text()
 woff = base64.b64decode(re.search(r'data:font/woff;base64,([A-Za-z0-9+/=]+)', js).group(1))
 t = ImageDraw.Draw(big)
-for text, width, y in (("FF7", 350, 300), ("APPS", 250, 420)):
+for text, width, y in (("FF7", 320, 270), ("APPS", 220, 380)):
     font = ImageFont.truetype(io.BytesIO(woff), 100)
     font = ImageFont.truetype(io.BytesIO(woff), int(100 * width / font.getlength(text)))
     t.text((256, y), text, font=font, anchor="mm", fill=(255, 255, 255), stroke_width=12, stroke_fill=(0, 0, 70))
@@ -39,10 +39,8 @@ big.save(root / "icons/ff7-apps-scene.png")
 S = 512
 icon = Image.new("RGBA", (S, S), (0, 0, 0, 0))
 mask = Image.new("L", (S, S), 0)
-ImageDraw.Draw(mask).rounded_rectangle([14, 14, 498, 498], 84, fill=255)
+ImageDraw.Draw(mask).rounded_rectangle([0, 0, 511, 511], 96, fill=255)
 icon.paste(big, (0, 0), mask)
 f = ImageDraw.Draw(icon)
-f.rounded_rectangle([2, 2, 510, 510], 96, outline=(236, 238, 242), width=24)     # cadre FF7
-f.rounded_rectangle([26, 26, 486, 486], 72, outline=(102, 104, 140), width=10)
 for s in (512, 192):
     icon.resize((s, s), Image.LANCZOS).save(root / f"icons/ff7-apps-{s}.png")

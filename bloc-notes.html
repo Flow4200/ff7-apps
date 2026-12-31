@@ -185,7 +185,7 @@ async function install(say){if(installed())return say("L'application est déjà 
  askInstall.prompt();await askInstall.userChoice;askInstall=null}
 const THEME=()=>{try{const t=localStorage.getItem("ff7-theme");return["ff7","sombre","clair"].includes(t)?t:"ff7"}catch{return"ff7"}};
 const setTheme=t=>{try{localStorage.setItem("ff7-theme",t)}catch{}};
-const THEMES={ff7:"Final Fantasy VII",sombre:"Google sombre",clair:"Google clair"};
+const THEMES={ff7:"Final Fantasy VII",sombre:"Classique sombre",clair:"Classique clair"};
 const FF7C={Bleu:["#0000b0","#000080","#000050","#000020"],Vert:["#007458","#005442","#003428","#001812"],Rouge:["#941628","#6e1020","#440814","#20040a"],Violet:["#5c1c94","#421270","#280a48","#120424"],Ardoise:["#242636","#181a26","#10121c","#06070c"],Or:["#8a6410","#684a0c","#402c06","#1e1402"]};
 
 function phone(start){
